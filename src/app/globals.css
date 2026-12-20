@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --bg-arctic: #173a66;
+  --surface-card: #fffdf9;
+  --ink-primary: #1f2937;
+  --ink-muted: #4b5563;
+  --crimson: #b91c1c;
+  --crimson-hover: #991b1b;
+  --pine: #15803d;
+  --gold: #d97706;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-arctic);
+  background-image:
+    linear-gradient(180deg, rgba(15, 36, 71, 0.18) 0%, rgba(15, 36, 71, 0.08) 55%, rgba(23, 58, 102, 0.22) 100%),
+    url("/bosque-artico.svg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--ink-primary);
+}
+
+.airmail-frame {
+  background: repeating-linear-gradient(
+    -45deg,
+    #b91c1c 0px,
+    #b91c1c 12px,
+    #fffdf9 12px,
+    #fffdf9 22px,
+    #15803d 22px,
+    #15803d 34px,
+    #fffdf9 34px,
+    #fffdf9 44px
+  );
+}
+
+.candy-ribbon {
+  background: repeating-linear-gradient(
+    -55deg,
+    #dc2626 0px,
+    #dc2626 10px,
+    #fef3c7 10px,
+    #fef3c7 18px,
+    #16a34a 18px,
+    #16a34a 28px,
+    #fef3c7 28px,
+    #fef3c7 36px
+  );
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-8vh) translateX(0);
+  }
+  50% {
+    transform: translateY(48vh) translateX(14px);
+  }
+  100% {
+    transform: translateY(105vh) translateX(-10px);
+  }
+}
+
+.snow-layer {
+  background-image:
+    radial-gradient(3px 3px at 12% 14%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 28% 36%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 44% 18%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 62% 42%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(3px 3px at 78% 12%, rgba(255, 255, 255, 0.9) 50%, transparent 100%),
+    radial-gradient(2px 2px at 91% 31%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(3px 3px at 20% 68%, rgba(255, 255, 255, 0.85) 50%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 52% 76%, rgba(255, 255, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(3.5px 3.5px at 84% 72%, rgba(255, 255, 255, 0.88) 50%, transparent 100%);
+  background-size: 520px 520px;
+  animation: snowfall 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-layer {
+    animation: none;
+  }
 }
